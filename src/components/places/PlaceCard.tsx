@@ -11,7 +11,7 @@ export function PlaceCard({ place }: { place: Place }) {
 
   return (
     <Pressable
-      onPress={() => router.push(`/place/${place.id}`)}
+      onPress={() => router.push(`/explore/${place.id}`)}
       style={({ pressed }) => [pressed && styles.pressed]}>
       <ThemedView type="backgroundElement" style={styles.card}>
         <View style={styles.imagePlaceholder}>
