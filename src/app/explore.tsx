@@ -8,7 +8,6 @@ import {
 } from "react";
 import {
   Animated,
-  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -19,6 +18,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PlaceCard } from "@/components/places/PlaceCard";
 import { useThemeMode } from "@/context/theme-mode";
@@ -114,7 +114,6 @@ export default function ExploreScreen() {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<Status>("loading");
   const [places, setPlaces] = useState<Place[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [intro] = useState(() => new Animated.Value(0));
   const [heroHover] = useState(() => new Animated.Value(0));
   const [heroHovered, setHeroHovered] = useState(false);
@@ -153,8 +152,6 @@ export default function ExploreScreen() {
       ),
     [places, category, query],
   );
-  // A future Place Details route can use this stable ID as its route parameter.
-  const selectedPlace = places.find((place) => place.id === selectedId);
   const reset = () => {
     setQuery("");
     setCategory("All");
@@ -420,7 +417,9 @@ export default function ExploreScreen() {
                 index={index}
                 colors={colors}
                 width={cardWidth}
-                onOpen={setSelectedId}
+                onOpen={(id) =>
+                  router.push({ pathname: "/place/[id]", params: { id } })
+                }
               />
             ))}
           </View>
@@ -429,56 +428,6 @@ export default function ExploreScreen() {
           Discover your kind of place. ✳
         </Text>
       </ScrollView>
-      <Modal
-        visible={selectedPlace != null}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setSelectedId(null)}
-      >
-        <View style={styles.modalBackdrop}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            accessibilityLabel="Close place details"
-            onPress={() => setSelectedId(null)}
-          />
-          {selectedPlace && (
-            <View
-              style={[styles.modalPanel, { backgroundColor: colors.surface }]}
-            >
-              <Image
-                source={selectedPlace.image}
-                style={styles.modalImage}
-                contentFit="cover"
-              />
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Close place details"
-                onPress={() => setSelectedId(null)}
-                style={styles.modalClose}
-              >
-                <Text style={styles.modalCloseText}>✕</Text>
-              </Pressable>
-              <View style={styles.modalBody}>
-                <Text style={[styles.modalCategory, { color: colors.accent }]}>
-                  {selectedPlace.category.toUpperCase()}
-                </Text>
-                <Text style={[styles.modalTitle, { color: colors.ink }]}>
-                  {selectedPlace.name}
-                </Text>
-                <Text style={[styles.modalLocation, { color: colors.muted }]}>
-                  ⌖ {selectedPlace.location}
-                </Text>
-                <Text style={[styles.modalDescription, { color: colors.ink }]}>
-                  {selectedPlace.description}
-                </Text>
-                <Text style={[styles.mockNote, { color: colors.muted }]}>
-                  Sample place · Details coming soon
-                </Text>
-              </View>
-            </View>
-          )}
-        </View>
-      </Modal>
     </View>
   );
 }
