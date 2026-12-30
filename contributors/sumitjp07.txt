@@ -1,7 +1,6 @@
 Name: Sumit Patil
 College: Pimpri-Chinchwad University, Pune
-Roll number: <apna roll number>
+Roll number: 38
 Branch: B.Tech CSE
-Roll Number:38
 Year: 2nd Year
 GitHub Username: sumitjp07
